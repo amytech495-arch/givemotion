@@ -7,6 +7,7 @@ import {
   REPO, SITE, blob, LATEST_VERSION, LATEST_RELEASE_DATE,
   showcases, trend, allSets, rounds, roundsMeta, r8Crops, type Showcase,
 } from '../data/tests';
+import { changes } from '../data/changes';
 import { faq } from '../data/faq';
 import stars from '../data/stars.json';
 import { chartHtml, countHtml } from '../../scripts/stars.mjs';
@@ -180,7 +181,7 @@ const jsonLd = {
     <div class="col title">
       <h1>givemotion: an open-source video engine for AI agents</h1>
       <p class="authors"><a href="https://github.com/leonardogrig" rel="noopener author">Leonardo Grigorio</a></p>
-      <p class="meta">Independent project · MIT license · version {LATEST_VERSION}, <time datetime={LATEST_RELEASE_DATE}>{fmt(LATEST_RELEASE_DATE)}</time></p>
+      <p class="meta">Independent project · MIT license · version {LATEST_VERSION}, <time datetime={LATEST_RELEASE_DATE}>{fmt(LATEST_RELEASE_DATE)}</time> (<a href="#changes">what changed</a>)</p>
       <ul class="links">
         <li><a href={REPO} rel="noopener">Code</a></li>
         <li><a href="https://www.npmjs.com/package/givemotion" rel="noopener">npm</a></li>
@@ -591,6 +592,14 @@ npx givemotion skill
 /plugin marketplace add givemotion/givemotion
 /plugin install givemotion@givemotion`}</code></pre>
       <p>Then ask your agent, for example: “Make a 20-second launch video for our app. Use our logo and colors, and put music under it.” Preview and scrub it with <code>npx givemotion dev my-video</code>.</p>
+
+      <h2 id="changes">Latest changes</h2>
+      {changes.map((c) => (
+        <Fragment>
+          <h3>Version {c.version}, <time datetime={c.date}>{fmt(c.date)}</time></h3>
+          <ul>{c.items.map((t) => <li set:html={t.replace(/`([^`]+)`/g, '<code>$1</code>')} />)}</ul>
+        </Fragment>
+      ))}
 
       <!-- ============================================================ 8 -->
       <h2 id="faq"><span class="n">8</span>Questions</h2>

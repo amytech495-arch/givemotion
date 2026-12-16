@@ -18,6 +18,7 @@ npm run build     # static site in dist/, deploy it to any static host
 | `src/data/tests.ts` | Every test on the page: date, givemotion version, other tools' versions, scores, report link. Add new rounds here. |
 | `src/data/styles.json` | The style gallery under the title: one entry per style (date, engine version and commit, model, effort, tokens, minutes, record link). Written by `bench/styles/export.mjs`; clips and posters in `public/videos/styles/`. |
 | `src/data/stars.json`, `scripts/stars.mjs` | The GitHub star chart and the star count in the comparison table: total stars per day, and the script that draws them. See “The star chart” below. |
+| `src/data/changes.ts` | “Latest changes”: what a user notices in each npm release. Add an entry with every version, and raise `LATEST_VERSION` in `tests.ts`. |
 | `src/data/faq.ts` | The FAQ (also the FAQPage JSON-LD and llms.txt). Each answer starts with a one-sentence direct answer. |
 | `src/pages/index.astro` | The page, its meta tags and JSON-LD (SoftwareApplication, FAQPage, a VideoObject per clip). |
 | `src/pages/sitemap.xml.ts`, `llms.txt.ts` | Generated at build from the same data, so they never drift from the page. |

@@ -322,7 +322,7 @@ Full reference: [`skills/givemotion/SKILL.md`](skills/givemotion/SKILL.md) and [
 | `init [dir]` | New project: starter video, agent instructions, `AGENTS.md` |
 | `skill [dir]` | Add or update the agent instructions in an existing project (`--global`: for every project) |
 | `dev [file]` | Live preview with a timeline, scrubbing, frame stepping and sound |
-| `render [file] -o out.mp4` | Render to `.mp4`, `.webm`, `.mov` (ProRes 4444), `.gif`, PNG frames, or audio only (`.mp3`/`.wav`/`.m4a`) |
+| `render [file] -o out.mp4` | Render to `.mp4`, `.webm`, `.mov` (ProRes 4444; with `--transparent --codec h265`, small HEVC with alpha on a Mac), `.gif`, PNG frames, or audio only (`.mp3`/`.wav`/`.m4a`) |
 | `still [file] -t 2.5 -o f.png` | Render one exact frame |
 | `check [file]` | Problems with fixes, plus the one-line motion strip |
 | `snapshot [file]` | Key settled moments of every scene in one image (`--trail` for an onion-skin motion trail) |

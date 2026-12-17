@@ -1,0 +1,103 @@
+---
+import Question from '../layouts/Question.astro';
+import { REPO, blob, roundsMeta } from '../data/tests';
+
+const answer =
+  'Remotion is free for individuals and for companies of up to 3 people; companies of 4 or more need a paid license. That is our summary of Remotion’s license and license FAQ as of 27 October 2026, not legal advice. givemotion (MIT) and HyperFrames (Apache 2.0) are free for any use at any company size.';
+const faq = [
+  { q: 'Is Remotion free?', a: answer },
+  {
+    q: 'Is there a free, open-source alternative to Remotion?',
+    a: 'Yes. givemotion is a free, open-source (MIT) video engine that lets AI agents like Claude Code, Codex and Cursor make motion graphics and render them to MP4, at any company size. HyperFrames (Apache 2.0, by HeyGen) is another. Both write videos in HTML and CSS instead of React.',
+  },
+  {
+    q: 'How does givemotion compare with Remotion in tests?',
+    a: 'In 22 sets judged blind in November 2026, the means were close: givemotion 7.13, Remotion 7.09, HyperFrames 6.75 out of 10. Remotion led the earlier rounds and its agents cost the least; givemotion led the latest round, wrote the least code and rendered fastest.',
+  },
+];
+---
+<Question slug="free-remotion-alternative" faq={faq}>
+  <section class="col">
+    <p class="lead">{answer}</p>
+    <p>
+      Read Remotion’s own <a href="https://github.com/remotion-dev/remotion/blob/main/LICENSE.md" rel="noopener nofollow">license</a>
+      and <a href="https://www.remotion.dev/docs/license/faq" rel="noopener nofollow">license FAQ</a> for the current
+      terms and prices. This page is by the people who make givemotion, so read it with that in mind; every test below
+      links to its method and raw data.
+    </p>
+
+    <h2>The free alternatives</h2>
+    <p>
+      If you want no license conditions at any company size, two tools do the same job under open-source licenses.
+      givemotion is a free, open-source (MIT) video engine that lets AI agents like Claude Code, Codex and Cursor make
+      motion graphics and render them to MP4. HyperFrames, made by HeyGen, is licensed under Apache 2.0. Both write
+      videos in HTML, CSS and JavaScript rather than React, and all three tools render in headless Chrome and encode
+      with ffmpeg.
+    </p>
+  </section>
+
+  <div class="wide">
+    <div class="table-wrap compare">
+      <table>
+        <caption><b>Table 1.</b> As documented on 27 October 2026 (Remotion 4.0.539, HyperFrames 0.8.209). These projects move quickly.</caption>
+        <thead><tr><th scope="col"></th><th scope="col">givemotion</th><th scope="col">Remotion</th><th scope="col">HyperFrames</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">License</th><td>MIT</td><td>Source-available, its own license¹</td><td>Apache 2.0</td></tr>
+          <tr><th scope="row">Free for companies</th><td>Yes, any size</td><td>Up to 3 people; paid at 4 or more¹</td><td>Yes, any size</td></tr>
+          <tr><th scope="row">Videos written in</th><td>HTML, CSS, JavaScript</td><td>React</td><td>HTML, CSS, JavaScript</td></tr>
+          <tr><th scope="row">Re-render after a small change</th><td>Only changed parts, automatically, byte-identical</td><td>No automatic reuse that we found; a frame range you pick</td><td>No reuse of unchanged parts that we found</td></tr>
+          <tr><th scope="row">Cloud rendering</th><td>None</td><td>AWS Lambda, Google Cloud Run (alpha), Vercel Sandbox</td><td>AWS Lambda, Google Cloud Run, HeyGen's cloud</td></tr>
+          <tr><th scope="row">Editor</th><td>Browser preview</td><td>Remotion Studio</td><td>Browser studio, desktop app</td></tr>
+          <tr><th scope="row">npm packages installed²</th><td>1 (zero dependencies)</td><td>about 237, plus React</td><td>about 66</td></tr>
+          <tr><th scope="row">Usage data sent</th><td>None</td><td>With a license key set, and from in-browser rendering</td><td>On by default, can be turned off</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      ¹ Our summary of Remotion's license and license FAQ, not legal advice. ² From the npm registry, without optional
+      and peer dependencies. The full table, with more rows, is on the <a href="/#related">home page</a>.
+    </p>
+  </div>
+
+  <section class="col">
+    <h2>What our agent tests found</h2>
+    <p>
+      On 5 and 6 November 2026 we ran 16 briefs, drawn at random and written by a session that didn't know the tools,
+      through all three. For each brief, each tool got a fresh Claude Opus 5.5 agent at effort high
+      with only that tool's official docs, all on {roundsMeta.machine}. Six blind AI judges scored every set.
+    </p>
+    <ul>
+      <li>Over all 22 judged sets, the means were close: givemotion 7.13, Remotion 7.09, HyperFrames 6.75, out of 10.</li>
+      <li>Remotion led rounds 2–6, with 7.13 against givemotion's 6.80. givemotion led round 8, with 7.61 against Remotion's 6.94, after we added a review loop.</li>
+      <li>Remotion's agents cost the least: $105 for all 22 sets at API list prices, against $125 for givemotion and $122 for HyperFrames.</li>
+      <li>givemotion's agents wrote the least code (12,502 lines, against 33,257 for Remotion), and its renders were the fastest on the 15 briefs we timed (387 s, against 1,404 s for Remotion).</li>
+    </ul>
+    <p>
+      These are small tests: one or two makers per tool per brief, AI judges looking at frames, one machine, and an
+      engine that changed between rounds. What was not equal, and in whose favour, is in the
+      <a href={blob(roundsMeta.method)} rel="noopener">full report</a>. The briefs, prompts, raw scores and the harness
+      to rerun everything are in <a href={`${REPO}/tree/main/${roundsMeta.kit}`} rel="noopener">{roundsMeta.kit}</a>.
+    </p>
+
+    <h2>When Remotion is the better choice</h2>
+    <p>
+      If your team already builds in React, Remotion fits how you work, and it has the most mature ecosystem of the
+      three, with cloud rendering and Remotion Studio. If your company has 3 people or fewer, its license costs you
+      nothing. HyperFrames has the largest feature set today: cloud rendering, a desktop app, voice and transcription
+      tools, and HDR output.
+    </p>
+    <p>
+      givemotion is the one to try if you want the MIT license at any company size, a single npm package with no
+      dependencies, no usage data sent, and quick re-renders after many small edits.
+    </p>
+
+    <h2>Try givemotion</h2>
+    <p>You need Node.js 20 or newer and ffmpeg.</p>
+    <pre><code>{`npx givemotion init my-video   # a starter video plus the agent skill pack
+npx givemotion skill           # or: only the skill pack, in a project you already have`}</code></pre>
+    <p>
+      Then ask your agent for a video. <a href="/can-claude-make-videos">Making videos with Claude Code</a> walks
+      through it.
+    </p>
+  </section>
+</Question>

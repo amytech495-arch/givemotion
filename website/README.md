@@ -1,6 +1,6 @@
 # givemotion.org
 
-The project's landing page: one static page, built with [Astro](https://astro.build) (MIT). It is not part of the
+The project's landing page and a few question pages, built with [Astro](https://astro.build) (MIT). It is not part of the
 npm package. Everything on it is in the HTML at build time; the only client JavaScript is a ~1 KB click-to-play and
 copy-button script.
 
@@ -20,6 +20,7 @@ npm run build     # static site in dist/, deploy it to any static host
 | `src/data/stars.json`, `scripts/stars.mjs` | The GitHub star chart and the star count in the comparison table: total stars per day, and the script that draws them. See “The star chart” below. |
 | `src/data/changes.ts` | “Latest changes”: what a user notices in each npm release. Add an entry with every version, and raise `LATEST_VERSION` in `tests.ts`. |
 | `src/data/faq.ts` | The FAQ (also the FAQPage JSON-LD and llms.txt). Each answer starts with a one-sentence direct answer. |
+| `src/data/pages.ts`, `src/layouts/Question.astro`, `src/pages/<slug>.astro` | Question pages: one page per question people ask ("Can Claude make videos?"), each with its own meta tags and FAQPage JSON-LD. The home page, sitemap and llms.txt list them from `pages.ts`. Re-check their facts and `updated` date with each release. |
 | `src/pages/index.astro` | The page, its meta tags and JSON-LD (SoftwareApplication, FAQPage, a VideoObject per clip). |
 | `src/pages/sitemap.xml.ts`, `llms.txt.ts` | Generated at build from the same data, so they never drift from the page. |
 | `public/robots.txt` | Allows every crawler, AI answer engines named explicitly. |

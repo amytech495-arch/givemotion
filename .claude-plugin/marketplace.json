@@ -1,6 +1,6 @@
 {
   "name": "givemotion",
-  "description": "givemotion: your AI agent makes motion graphics and videos, and edits them exactly (free, MIT).",
+  "description": "givemotion is a free, open-source (MIT) video engine that lets AI agents like Claude Code, Codex and Cursor make motion graphics and render them to MP4.",
   "owner": {
     "name": "Leonardo Grigorio",
     "url": "https://github.com/leonardogrig"

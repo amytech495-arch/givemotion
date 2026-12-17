@@ -9,13 +9,14 @@ import {
 } from '../data/tests';
 import { changes } from '../data/changes';
 import { faq } from '../data/faq';
+import { questionPages } from '../data/pages';
 import stars from '../data/stars.json';
 import { chartHtml, countHtml } from '../../scripts/stars.mjs';
 
 const built = new Date().toISOString().slice(0, 10);
 const title = 'givemotion: an open-source video engine for AI agents';
 const description =
-  'givemotion is a free, open-source (MIT) engine that lets AI agents like Claude Code, Codex and Cursor make motion graphics from HTML and CSS, check their own frames and render MP4. Method, test videos and results with dates and versions.';
+  'givemotion is a free, open-source (MIT) video engine that lets AI agents like Claude Code, Codex and Cursor make motion graphics and render them to MP4. The agent writes HTML and CSS and checks its own frames. Method, test videos and results with dates and versions.';
 
 const fmt = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -611,6 +612,8 @@ npx givemotion skill
           </details>
         ))}
       </div>
+      <p>Longer answers, each on its own page:</p>
+      <ul>{questionPages.map((p) => <li><a href={`/${p.slug}`}>{p.h1}</a></li>)}</ul>
 
       <h2 id="stars">GitHub stars</h2>
       <Fragment set:html={chartHtml(stars)} />
@@ -630,6 +633,7 @@ npx givemotion skill
         released under the MIT license. <a href={REPO} rel="noopener">Code</a> ·
         <a href="https://www.npmjs.com/package/givemotion" rel="noopener">npm</a> ·
         <a href="/llms.txt">llms.txt</a> ·
+        {questionPages.map((p) => <Fragment><a href={`/${p.slug}`}>{p.h1}</a> · </Fragment>)}
         <a href={blob('CONTRIBUTING.md')} rel="noopener">Contributing and fair-comparison policy</a>
       </p>
       <p>

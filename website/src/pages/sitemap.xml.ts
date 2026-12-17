@@ -1,5 +1,6 @@
-// One page, with a video sitemap entry for every test clip so search engines can index the videos.
+// The home page, with a video sitemap entry for every test clip so search engines can index the videos.
 import { SITE, showcases } from '../data/tests';
+import { questionPages } from '../data/pages';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -24,7 +25,11 @@ export function GET() {
   <url>
     <loc>${SITE}/</loc>
     <lastmod>${today}</lastmod>${videos}
-  </url>
+  </url>${questionPages.map((p) => `
+  <url>
+    <loc>${SITE}/${p.slug}</loc>
+    <lastmod>${p.updated}</lastmod>
+  </url>`).join('')}
 </urlset>
 `;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

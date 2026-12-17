@@ -186,3 +186,4 @@ footer a { color: var(--ink-2); }
   .abstract p { text-align: left; }
   .dp-axis, .dp-row { grid-template-columns: 92px 1fr; }
 }
+.lead { font-size: 1.08em; color: var(--ink); }

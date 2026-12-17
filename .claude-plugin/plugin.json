@@ -2,7 +2,7 @@
   "name": "givemotion",
   "displayName": "givemotion",
   "version": "0.1.9",
-  "description": "Make videos with AI: your agent builds motion graphics, checks its own frames and renders MP4/WebM/GIF/ProRes with givemotion (free, MIT). The skill pack teaches the agent the composition format, motion design rules, styles and every engine API.",
+  "description": "givemotion is a free, open-source (MIT) video engine that lets AI agents like Claude Code, Codex and Cursor make motion graphics and render them to MP4. The skill pack teaches the agent the composition format, motion design rules, styles and every engine API.",
   "author": {
     "name": "Leonardo Grigorio",
     "url": "https://github.com/leonardogrig"

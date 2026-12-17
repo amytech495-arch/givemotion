@@ -3,6 +3,7 @@
 import { REPO, SITE, blob, LATEST_VERSION, LATEST_RELEASE_DATE, showcases, rounds, allSets, roundsMeta } from '../data/tests';
 import { changes } from '../data/changes';
 import { faq } from '../data/faq';
+import { questionPages } from '../data/pages';
 
 export function GET() {
   const tests = showcases
@@ -18,7 +19,7 @@ export function GET() {
 
   const body = `# givemotion
 
-> Make videos with AI, free and open source (MIT). A video engine built for AI coding agents (Claude Code, Codex, Cursor) to make motion graphics. It is not a generative video model: the agent writes one HTML/CSS/JS page, checks it (\`check\`), looks at key frames (\`snapshot\`, \`review\`) and renders MP4/WebM/ProRes/GIF. After an edit, a new render redoes only the 1-2 s parts that changed, byte-identical to a full render. Free for any use, including companies (MIT, zero npm dependencies, no telemetry, no account). Needs Node 20+, ffmpeg and Chrome.
+> givemotion is a free, open-source (MIT) video engine that lets AI agents like Claude Code, Codex and Cursor make motion graphics and render them to MP4. It is not a generative video model: the agent writes one HTML/CSS/JS page, checks it (\`check\`), looks at key frames (\`snapshot\`, \`review\`) and renders MP4/WebM/ProRes/GIF. After an edit, a new render redoes only the 1-2 s parts that changed, byte-identical to a full render. Free for any use, including companies (MIT, zero npm dependencies, no telemetry, no account). Needs Node 20+, ffmpeg and Chrome.
 
 Latest version: ${LATEST_VERSION} (npm, ${LATEST_RELEASE_DATE}). Created by Leonardo Grigorio (https://github.com/leonardogrig) as an independent open-source project. Website: ${SITE}. Repository: ${REPO}.
 
@@ -32,6 +33,10 @@ ${changes.map((c) => `Version ${c.version} (${c.date}):\n${c.items.map((t) => `-
 - Existing project: \`npx givemotion skill\` (\`.claude/skills/givemotion/\`, \`.agents/skills/givemotion/\`, a section in \`AGENTS.md\`)
 - Claude Code plugin: \`/plugin marketplace add givemotion/givemotion\`, then \`/plugin install givemotion@givemotion\`
 - Skills CLI: \`npx skills add givemotion/givemotion\`
+
+## Questions, answered on their own pages
+
+${questionPages.map((p) => `- [${p.h1}](${SITE}/${p.slug}): ${p.description}`).join('\n')}
 
 ## Agent docs
 

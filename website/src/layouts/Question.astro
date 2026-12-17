@@ -13,7 +13,7 @@ interface Props {
 }
 const { slug, faq } = Astro.props;
 const page = questionPages.find((p) => p.slug === slug)!;
-const url = `${SITE}/${slug}`;
+const url = `${SITE}/${slug}/`;
 const fmt = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const others = questionPages.filter((p) => p.slug !== slug);
@@ -98,7 +98,7 @@ const jsonLd = {
     <section class="col">
       <h2>More questions</h2>
       <ul>
-        {others.map((p) => <li><a href={`/${p.slug}`}>{p.h1}</a></li>)}
+        {others.map((p) => <li><a href={`/${p.slug}/`}>{p.h1}</a></li>)}
         <li><a href="/#faq">All questions about givemotion</a></li>
       </ul>
     </section>

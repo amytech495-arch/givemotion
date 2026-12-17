@@ -27,7 +27,7 @@ export function GET() {
     <lastmod>${today}</lastmod>${videos}
   </url>${questionPages.map((p) => `
   <url>
-    <loc>${SITE}/${p.slug}</loc>
+    <loc>${SITE}/${p.slug}/</loc>
     <lastmod>${p.updated}</lastmod>
   </url>`).join('')}
 </urlset>

@@ -613,7 +613,7 @@ npx givemotion skill
         ))}
       </div>
       <p>Longer answers, each on its own page:</p>
-      <ul>{questionPages.map((p) => <li><a href={`/${p.slug}`}>{p.h1}</a></li>)}</ul>
+      <ul>{questionPages.map((p) => <li><a href={`/${p.slug}/`}>{p.h1}</a></li>)}</ul>
 
       <h2 id="stars">GitHub stars</h2>
       <Fragment set:html={chartHtml(stars)} />
@@ -633,7 +633,7 @@ npx givemotion skill
         released under the MIT license. <a href={REPO} rel="noopener">Code</a> ·
         <a href="https://www.npmjs.com/package/givemotion" rel="noopener">npm</a> ·
         <a href="/llms.txt">llms.txt</a> ·
-        {questionPages.map((p) => <Fragment><a href={`/${p.slug}`}>{p.h1}</a> · </Fragment>)}
+        {questionPages.map((p) => <Fragment><a href={`/${p.slug}/`}>{p.h1}</a> · </Fragment>)}
         <a href={blob('CONTRIBUTING.md')} rel="noopener">Contributing and fair-comparison policy</a>
       </p>
       <p>

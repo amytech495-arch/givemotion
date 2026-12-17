@@ -1,7 +1,7 @@
 {
   "name": "givemotion",
   "version": "0.1.9",
-  "description": "Make videos with AI, free and open source (MIT). Lets AI agents like Claude Code, Codex and Cursor make motion graphics: the agent builds the video, checks its own frames and renders an MP4. Same input, same video; a change touches only what you asked for.",
+  "description": "givemotion is a free, open-source (MIT) video engine that lets AI agents like Claude Code, Codex and Cursor make motion graphics and render them to MP4. The agent builds the video, checks its own frames and renders the file. Same input, same video; a change touches only what you asked for.",
   "type": "module",
   "license": "MIT",
   "author": "Leonardo Grigorio (https://github.com/leonardogrig)",

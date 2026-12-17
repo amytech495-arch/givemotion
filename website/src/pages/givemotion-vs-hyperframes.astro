@@ -1,0 +1,115 @@
+---
+import Question from '../layouts/Question.astro';
+import { REPO, blob, roundsMeta, showcases } from '../data/tests';
+import stars from '../data/stars.json';
+import { countHtml } from '../../scripts/stars.mjs';
+
+const hive = showcases.find((s) => s.id === 'city-hive')!;
+const kinetic = showcases.find((s) => s.id === 'kinetic')!;
+const flux = showcases.find((s) => s.id === 'tools')!;
+
+const answer =
+  'givemotion and HyperFrames both turn HTML, CSS and JavaScript into video in headless Chrome, both are free for any use, and both are built for AI agents to write. HyperFrames, made by HeyGen, has far more features and a much larger community. givemotion is an independent MIT project with zero npm dependencies that re-renders only the parts of a video that changed.';
+const faq = [
+  { q: 'What is the difference between givemotion and HyperFrames?', a: answer },
+  {
+    q: 'Which is better, givemotion or HyperFrames?',
+    a: 'It depends on what you need. In 22 sets judged blind in November 2026, givemotion averaged 7.13 and HyperFrames 6.75 out of 10, but HyperFrames won some briefs clearly. HyperFrames has cloud rendering, a desktop app, voice tools and HDR output; givemotion has no dependencies, sends no usage data and re-renders only what changed.',
+  },
+];
+---
+<Question slug="givemotion-vs-hyperframes" faq={faq}>
+  <section class="col">
+    <p class="lead">{answer}</p>
+    <p>
+      This page is by the people who make givemotion, so read it with that in mind. Every result below has its date,
+      the versions it ran on and a link to the full report, and it includes the tests givemotion lost.
+    </p>
+
+    <h2>Where they differ</h2>
+  </section>
+
+  <div class="wide">
+    <div class="table-wrap compare">
+      <table>
+        <caption><b>Table 1.</b> As documented on 27 October 2026 (HyperFrames 0.8.209). HyperFrames releases often, so check its docs for what has changed.</caption>
+        <thead><tr><th scope="col"></th><th scope="col">givemotion</th><th scope="col">HyperFrames</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Made by</th><td>Independent project</td><td>HeyGen</td></tr>
+          <tr><th scope="row">License</th><td>MIT</td><td>Apache 2.0</td></tr>
+          <tr><th scope="row">Re-render after a small change</th><td>Only changed parts, automatically, byte-identical</td><td>No reuse of unchanged parts that we found</td></tr>
+          <tr><th scope="row">Agent checks its own video</th><td>check: text, layout, transitions, script errors, pacing</td><td>lint and check: errors, layout, motion assertions, contrast, audio</td></tr>
+          <tr><th scope="row">Cloud rendering</th><td>None</td><td>AWS Lambda, Google Cloud Run, HeyGen's cloud</td></tr>
+          <tr><th scope="row">Editor</th><td>Browser preview</td><td>Browser studio, desktop app</td></tr>
+          <tr><th scope="row">Built-in AI extras</th><td>None</td><td>Text to speech, transcription, background removal</td></tr>
+          <tr><th scope="row">Output</th><td>MP4, WebM, MOV (ProRes 4444), GIF, PNG, MP3</td><td>MP4, WebM, MOV, GIF, PNG, HLS, HDR</td></tr>
+          <tr><th scope="row">npm packages installed¹</th><td>1 (zero dependencies)</td><td>about 66</td></tr>
+          <tr><th scope="row">Usage data sent</th><td>None</td><td>On by default, can be turned off</td></tr>
+          <tr><th scope="row">GitHub stars</th><td set:html={countHtml(stars)} /><td>about 74k (October 2026)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      ¹ From the npm registry, without optional and peer dependencies. Source: the HyperFrames
+      <a href="https://hyperframes.heygen.com" rel="noopener nofollow">docs</a> and repository. Corrections are welcome as
+      <a href={`${REPO}/issues`} rel="noopener">issues</a>.
+    </p>
+  </div>
+
+  <section class="col">
+    <h2>Test results</h2>
+    <p>
+      In each test, a fresh Claude Opus 5.5 agent used each tool with only that tool's official docs, and blind AI
+      judges scored the videos without knowing which tool made which.
+    </p>
+    <ul>
+      <li>
+        In the random-brief rounds of 5–6 November 2026, over 22 judged sets, givemotion averaged 7.13 and HyperFrames
+        6.75 out of 10 (Remotion 7.09). In round 8, the latest, it was 7.61 against 6.75. givemotion
+        0.1.3–0.1.4, HyperFrames 0.9.17–0.9.18 (<a href={blob(roundsMeta.method)} rel="noopener">report</a>).
+      </li>
+      <li>
+        givemotion clearly lost one brief, {hive.title}. HyperFrames scored {hive.scores![0].score?.toFixed(1)} and givemotion
+        {' '}{hive.scores![2].score?.toFixed(1)}, and all six judges put HyperFrames first. It drew the tilted map the brief
+        asked for, while givemotion's agent had to hand-build a drawing engine. That loss is why givemotion now has
+        sketch tools (<a href={blob(hive.report)} rel="noopener">report</a>).
+      </li>
+      <li>
+        In {kinetic.title} (5 November 2026), givemotion scored {kinetic.scores![0].score?.toFixed(1)} and
+        HyperFrames {kinetic.scores![2].score?.toFixed(1)}. givemotion's agent wrote 347 lines of code and HyperFrames'
+        wrote 763 (<a href={blob(kinetic.report)} rel="noopener">report</a>).
+      </li>
+      <li>
+        Render speed: in October 2026, on a 2-vCPU Linux machine without a GPU, the same 10-second GSAP
+        animation took 22.2 s in givemotion 0.1.0 and 40.0 s in HyperFrames 0.8.188 at the same encoder quality
+        (<a href={`${REPO}/tree/main/benchmarks/vs-hyperframes`} rel="noopener">benchmark, with the commands to rerun
+        it</a>). On a Mac it went the other way: on 2 November 2026 HyperFrames rendered the 20-second FLUX opener in
+        11.1 s and givemotion in 15.4 s (<a href={blob(flux.report)} rel="noopener">report</a>). HyperFrames has a GPU
+        capture path on macOS.
+      </li>
+    </ul>
+    <p>
+      These are small tests (one or two runs per tool per brief, AI judges looking at frames) and they ran on older
+      versions of both tools. We haven't rerun them on current HyperFrames yet.
+    </p>
+
+    <h2>Which one to pick</h2>
+    <p>
+      Pick HyperFrames if you need cloud rendering, a desktop app, built-in text to speech and transcription, HDR or
+      HLS output, a large catalog of ready-made blocks, or a big community to ask for help.
+    </p>
+    <p>
+      Pick givemotion if you want one npm package with no dependencies, no usage data and no account, renders that
+      reuse every unchanged 1–2 second part after an edit, and a project that is independent of any company.
+    </p>
+
+    <h2>Try givemotion</h2>
+    <p>You need Node.js 20 or newer and ffmpeg.</p>
+    <pre><code>{`npx givemotion init my-video   # a starter video plus the agent skill pack
+npx givemotion skill           # or: only the skill pack, in a project you already have`}</code></pre>
+    <p>
+      Then ask your agent for a video. <a href="/can-claude-make-videos">Making videos with Claude Code</a> walks
+      through it.
+    </p>
+  </section>
+</Question>

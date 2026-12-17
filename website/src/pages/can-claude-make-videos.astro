@@ -1,0 +1,109 @@
+---
+import Question from '../layouts/Question.astro';
+import Video from '../components/Video.astro';
+import { REPO, blob, showcases } from '../data/tests';
+
+const film = showcases.find((s) => s.id === 'opus-vs-gpt')!;
+const efforts = showcases.find((s) => s.id === 'efforts')!;
+
+const answer =
+  'Yes. Claude cannot film footage, but it can make motion graphics: it writes the video as code, and a video engine renders that code to an MP4. With Claude Code and givemotion, a free, open-source (MIT) video engine, you describe the video in plain words and Claude builds it, checks its own frames and renders the file.';
+const faq = [
+  { q: 'Can Claude make videos?', a: answer },
+  {
+    q: 'Can Claude make realistic video footage?',
+    a: 'No. Claude writes videos as code, so it makes motion graphics from your text, logo, images, clips and data. Realistic footage of people or places needs a video generation model; Claude can then place that clip inside a givemotion video.',
+  },
+  {
+    q: 'How do I make a video with Claude Code?',
+    a: 'Run npx givemotion init my-video, open Claude Code in that folder and describe the video. Claude writes it as an HTML page, runs givemotion check and snapshot to see what is wrong, fixes it, and renders an MP4.',
+  },
+];
+---
+<Question slug="can-claude-make-videos" faq={faq}>
+  <section class="col">
+    <p class="lead">{answer}</p>
+    <p>
+      This page is by the people who make givemotion, so read it with that in mind. The test results further down come
+      with their dates, versions and full reports.
+    </p>
+
+    <h2>What Claude can make this way</h2>
+    <p>
+      Launch videos, explainers, animated charts and data stories, kinetic type, title sequences, UI and product demos,
+      captions, and vertical clips for social media. Everything on screen comes from real pieces you give it or it
+      draws itself: your text, logo, fonts, images, video clips, music and data. The same input gives the same video
+      every time, and text is spelled the way you wrote it.
+    </p>
+    <p>
+      Realistic footage of people or places is out of reach. That needs a video generation model. If you have a clip
+      from one, Claude can put it into a givemotion video like any other clip.
+    </p>
+
+    <h2>How to do it in Claude Code</h2>
+    <p>You need Node.js 20 or newer and ffmpeg. givemotion downloads Chrome for you the first time it renders.</p>
+    <ol>
+      <li>
+        In a terminal, run <code>npx givemotion init my-video</code>. It creates a starter video and installs the
+        skill pack, the instructions Claude Code reads before it writes a video. In a project you already have, run
+        <code>npx givemotion skill</code> instead. givemotion is also a Claude Code plugin:
+        <code>/plugin marketplace add givemotion/givemotion</code>.
+      </li>
+      <li>
+        Open Claude Code in that folder and describe the video the way you'd brief a motion designer, for example:
+        “Make a 20-second launch video for our app. Use our logo and colors, and put music under it.”
+      </li>
+      <li>
+        Claude writes the video as one HTML page with CSS and JavaScript, checks it, looks at the frames that matter,
+        fixes what is off and renders the MP4. You can watch and scrub it with <code>npx givemotion dev my-video</code>.
+      </li>
+      <li>
+        Ask for changes in plain words. givemotion renders again only the 1–2 second parts of the video whose content
+        changed, so a small fix usually takes seconds, and the rest of the video stays exactly as it was.
+      </li>
+    </ol>
+    <p>The same steps work in Codex, Cursor and other agents that read an <code>AGENTS.md</code> file.</p>
+
+    <h2>How Claude checks a video it can't watch</h2>
+    <p>
+      Claude can read code and look at still images, but it can't play a video. So givemotion does part of the
+      watching. <code>check</code> reports text that is cut off, covered, overlapping, too small or low in contrast,
+      script errors, and pacing problems such as an empty opening, each with a suggested fix. <code>snapshot</code>
+      picks the frames worth looking at and puts them in one image. <code>review</code> writes down what a viewer would
+      see, with motion strips of the busiest moments, so a second Claude session can judge the cut before you see it.
+    </p>
+
+    <h2>What it looks like, and what it costs</h2>
+    <p>
+      On <time datetime={film.date}>12 December 2026</time> we gave Claude Opus 5.5 in Claude Code and GPT-6.3 Astra in
+      the Codex CLI the same story, both at effort xhigh, with givemotion {film.givemotion.label}. {film.summary}
+    </p>
+  </section>
+  <div class="wide">
+    <figure>
+      <Video {...film.video} label={film.title} />
+      <figcaption>
+        {film.title}. One run each. {film.models}.
+        <a href={blob(film.report)} rel="noopener">Full report</a>.
+      </figcaption>
+    </figure>
+  </div>
+  <section class="col">
+    <p>
+      Cost depends a lot on the effort setting. In a test on <time datetime={efforts.date}>2 November 2026</time>,
+      Claude Opus 5.5 made the same 20-second illustrated short at four effort levels. Medium cost $4.06 and xhigh cost
+      $14.46 at API list prices; 7 of 8 blind judges preferred the xhigh version
+      (<a href={blob(efforts.report)} rel="noopener">report</a>). More test videos, made by Claude and other models,
+      are on the <a href="/#videos">home page</a>.
+    </p>
+
+    <h2>Other engines Claude can use</h2>
+    <p>
+      givemotion is one of several tools that render code to video. Remotion (videos written in React) and HyperFrames
+      (HTML, made by HeyGen) work in a similar way, and Claude can write for both. We compare them in
+      <a href="/free-remotion-alternative">Is Remotion free?</a> and <a href="/givemotion-vs-hyperframes">givemotion
+      vs HyperFrames</a>, including the tests givemotion lost. The source for everything here is in the
+      <a href={REPO} rel="noopener">repository</a>.
+    </p>
+  </section>
+</Question>

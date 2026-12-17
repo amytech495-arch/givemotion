@@ -5,7 +5,7 @@
 
 # givemotion: make videos with AI, free and open source
 
-**Ask your AI agent for a video and get a finished MP4.** givemotion is a free, open-source (MIT) video engine that lets AI coding agents like **Claude Code**, **Codex** and **Cursor** make motion graphics for you: launch videos, explainers, animated charts, vertical shorts, UI demos and title sequences.
+**Ask your AI agent for a video and get a finished MP4.** givemotion is a free, open-source (MIT) video engine that lets AI agents like **Claude Code**, **Codex** and **Cursor** make motion graphics and render them to MP4: launch videos, explainers, animated charts, vertical shorts, UI demos and title sequences.
 
 You describe the video in plain words. The agent builds it, looks at its own frames, fixes what is off, and renders the file. Then you ask for changes the way you would ask a motion designer, and only what you asked about changes.
 

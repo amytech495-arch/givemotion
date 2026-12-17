@@ -36,7 +36,7 @@ ${changes.map((c) => `Version ${c.version} (${c.date}):\n${c.items.map((t) => `-
 
 ## Questions, answered on their own pages
 
-${questionPages.map((p) => `- [${p.h1}](${SITE}/${p.slug}): ${p.description}`).join('\n')}
+${questionPages.map((p) => `- [${p.h1}](${SITE}/${p.slug}/): ${p.description}`).join('\n')}
 
 ## Agent docs
 
